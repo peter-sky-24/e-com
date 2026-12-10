@@ -12,11 +12,11 @@ Chaque étape = 1 notion React + 1 fichier à écrire + un test pour vérifier.
 | # | Étape | Ce que tu apprends | Fichiers |
 |---|---|---|---|
 | **1** | Typer les données + les récupérer | `interface`, `Promise`, `fetch`, `async/await` | `types/api.ts`, `api/client.ts` |
-| **2** | Afficher une liste | `useState`, `useEffect`, `.map()`, `key`, les 3 états | `components/ProductList.tsx` |
-| **3** | Un hook réutilisable | hooks personnalisés, `useCallback` | `hooks/useFetch.ts` |
+| **2** | Afficher une liste | `useState`, `useEffect`, `.map()`, `key`, les 3 états | `main.tsx` |
+| **3** | Charger avec un cache | **TanStack Query**, `queryKey`, `useQuery` | `api/queryClient.ts`, `routes/` |
 | **4** | Interagir : recherche + filtres | formulaires contrôlés, `useDebounce` | `components/ProductFilters.tsx` |
 | **5** | Deuxième page : catégories | composition, props | `components/CategoryList.tsx` |
-| **6** | Naviguer entre les pages | React Router, `Outlet`, `NavLink` | `App.tsx`, `Layout.tsx` |
+| **6** | Naviguer entre les pages | **TanStack Router** (file-based), `Outlet`, `Link` | `routes/__root.tsx`, `main.tsx` |
 | **7** | Sécuriser : la connexion | Context, `useContext`, localStorage | `context/AuthContext.tsx` |
 | **8** | Modifier des données | mutations, mise à jour optimiste | page Commandes |
 
@@ -218,6 +218,12 @@ On l'écrira en détail à l'étape 2 — **ne le copie pas encore**.
 commenté par section. Aucune librairie CSS à installer.
 
 ---
+
+## Stack retenue
+
+- **TanStack Router** en mode *file-based* : un fichier dans `src/routes/` = une URL
+- **TanStack Query** pour toutes les données serveur (cache, refetch, invalidation)
+- Leçon détaillée : [`lecons/etape-3-tanstack.md`](./lecons/etape-3-tanstack.md)
 
 ## Règles du jeu
 

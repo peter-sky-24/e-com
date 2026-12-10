@@ -1,9 +1,20 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    // ⚠️ L'ordre compte : tanstackRouter() doit passer AVANT react()
+    // Le plugin lit src/routes/ et génère src/routeTree.gen.ts à chaque sauvegarde.
+    tanstackRouter({
+      target: 'react',
+      autoCodeSplitting: true,
+      routesDirectory: 'src/routes',
+      generatedRouteTree: 'src/routeTree.gen.ts',
+    }),
+    react(),
+  ],
   server: {
     // 0.0.0.0 est nécessaire pour que l'aperçu soit accessible depuis le navigateur
     host: '0.0.0.0',

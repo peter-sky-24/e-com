@@ -1,60 +1,42 @@
 /**
- * Point d'entrée du front. On part volontairement de presque rien :
- * tout sera construit étape par étape dans les prochaines leçons.
+ * Point d'entrée : QueryClientProvider + RouterProvider.
+ *
+ * L'ordre des providers compte :
+ *   QueryClientProvider  → met le cache de données à disposition
+ *     RouterProvider     → les routes peuvent alors utiliser useQuery
  */
 
-import { StrictMode, useEffect, useState } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { Product, Paginated } from './types/api';
+import { QueryClientProvider } from '@tanstack/react-query'
+import { RouterProvider, createRouter } from '@tanstack/react-router'
+
+import { queryClient } from './api/queryClient'
+// Ce fichier est GÉNÉRÉ automatiquement par le plugin Vite à partir de src/routes/
+import { routeTree } from './routeTree.gen'
+
 import './index.css'
-import { request } from './api/client';
 
+const router = createRouter({
+  routeTree,
+  // On expose le queryClient aux routes : elles pourront précharger des
+  // données AVANT l'affichage de la page (voir `loader`).
+  context: { queryClient },
+  defaultPreload: 'intent', // précharge au survol d'un lien
+  scrollRestoration: true,
+})
 
-request<Paginated<Product>>('/products?per_page=3')
-.then((response) => console.log('Produits reçus :',
-  response.data
-))
-.catch((error) => console.error('Echec :', error))
-function App() {
-  return (
-    <div className="page">
-      <h1 className="page-title">Boutique Admin</h1>
-      <p className="page-subtitle">Étape 0 — le projet React démarre. On va construire à partir d'ici.</p>
-     
-    </div>
-  )
-}
-
-function ProductList(){
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    request<Paginated<Product>>('/products')
-      .then((response) => setProducts(response.data))
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false))
-  }, [])
-   if (loading) return <p>Chargement…</p>
-  if (error) return <p>{error}</p>
-
-  return (
-    <div className="product-grid">
-      {products.map((product) => (
-        <article key={product.id} className="card product-card">
-          <span className="product-name">{product.name}</span>
-          <span className="product-price">{product.price_formatted}</span>
-        </article>
-      ))}
-    </div>
-  )
+// Rend `router` typé partout (autocomplétion des chemins dans <Link to="...">)
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
-    <ProductList/>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
   </StrictMode>,
 )
