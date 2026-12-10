@@ -1,0 +1,25 @@
+# Dépendances
+**/node_modules/
+**/vendor/
+
+# Build
+**/dist/
+**/.vite/
+
+# Laravel
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite
+
+# OS / éditeurs
+.DS_Store
+.idea/
+.vscode/
+*.log
